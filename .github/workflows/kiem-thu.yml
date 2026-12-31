@@ -1,0 +1,16 @@
+name: kiem-thu
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  kiem-thu:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          grep -qx dat ket-qua.txt
